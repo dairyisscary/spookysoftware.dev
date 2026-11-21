@@ -2,9 +2,9 @@
 let
   inherit (pkgs) lib;
 
-  nodejsSlim = pkgs.nodejs-slim_24;
+  nodejsSlim = pkgs.nodejs-slim_26;
   nodejs = nodejsSlim.out;
-  pnpm = pkgs.pnpm_11.override { nodejs-slim = nodejsSlim; };
+  pnpm = pkgs.pnpm_12.override { nodejs-slim = nodejsSlim; };
 
   playwrightDriver = pkgs.playwright-driver;
   playwrightDriverVersion = playwrightDriver.version;
@@ -46,7 +46,7 @@ pkgs.stdenvNoCC.mkDerivation (finalAttrs: {
     ]));
     env = { inherit (finalAttrs.env) NODE_ENV; };
     fetcherVersion = 4;
-    hash = "sha256-Or0LKp896h9IQ2mKWxQQsycNRzTc1YZDP4SfIlV8Vp4=";
+    hash = "sha256-bZdTJlCXBr5/k4/u7gY+oPOHByZHMqaHj6ENlGyIY3Y=";
   };
 
   pnpmInstallFlags = [ "--prod" ];
