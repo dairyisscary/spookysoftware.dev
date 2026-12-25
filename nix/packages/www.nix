@@ -46,7 +46,7 @@ pkgs.stdenvNoCC.mkDerivation (finalAttrs: {
     ]));
     env = { inherit (finalAttrs.env) NODE_ENV; };
     fetcherVersion = 4;
-    hash = "sha256-HKKnPpN9UKtAFTniFf367Jdet5oy9SMyVsb6Pn8A2AE=";
+    hash = "sha256-f8z91kkBFvfNM/uUSKl9mWJyjfpOaV7ACJnrsdM2tkg=";
   };
 
   pnpmInstallFlags = [ "--prod" ];
