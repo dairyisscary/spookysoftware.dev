@@ -92,7 +92,7 @@ resource "cloudflare_zone_setting" "zero_rtt" {
 resource "cloudflare_dns_record" "root" {
   zone_id = cloudflare_zone.root_zone.id
   type    = "CNAME"
-  name    = "@"
+  name    = local.root_domain
   content = "www.${local.root_domain}"
   proxied = true
   ttl     = 1
@@ -101,7 +101,7 @@ resource "cloudflare_dns_record" "root" {
 resource "cloudflare_dns_record" "spf" {
   zone_id = cloudflare_zone.root_zone.id
   type    = "TXT"
-  name    = "@"
+  name    = local.root_domain
   content = "\"v=spf1 -all\""
   ttl     = 1
 }
@@ -117,7 +117,7 @@ resource "cloudflare_dns_record" "dkim" {
 resource "cloudflare_dns_record" "dmarc" {
   zone_id = cloudflare_zone.root_zone.id
   type    = "TXT"
-  name    = "_dmarc"
+  name    = "_dmarc.${local.root_domain}"
   content = "\"v=DMARC1; p=reject; sp=reject; adkim=s; aspf=s;\""
   ttl     = 1
 }

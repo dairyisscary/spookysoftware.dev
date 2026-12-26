@@ -24,7 +24,7 @@ variable "cloudflare_root_zone_id" {
 resource "cloudflare_dns_record" "www" {
   zone_id = var.cloudflare_root_zone_id
   type    = "CNAME"
-  name    = "www"
+  name    = "www.${var.root_domain}"
   content = cloudflare_pages_project.www.subdomain
   proxied = true
   ttl     = 1
